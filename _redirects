@@ -1,3 +1,18 @@
+# Canonical clean URLs (forced so they apply even though the .html files exist)
+/index.html  /  301!
+/privacy.html  /privacy  301!
+/terms.html  /terms  301!
+/cookies.html  /cookies  301!
+/electrician-ruislip.html  /electrician-ruislip  301!
+/electrician-harrow.html  /electrician-harrow  301!
+/electrician-pinner.html  /electrician-pinner  301!
+/electrician-northwood.html  /electrician-northwood  301!
+/electrician-uxbridge.html  /electrician-uxbridge  301!
+/electrician-wembley.html  /electrician-wembley  301!
+/eicr-london.html  /eicr-london  301!
+/fuse-board-replacement-london.html  /fuse-board-replacement-london  301!
+/thanks.html  /thanks  301!
+
 /privacy   /privacy.html   200
 /terms     /terms.html     200
 /cookies   /cookies.html   200
