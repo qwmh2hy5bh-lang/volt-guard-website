@@ -96,6 +96,10 @@ html.vgm-lock,html.vgm-lock body{overflow:hidden}
 .vgm-mail{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;color:#C9D4E8;text-decoration:none;font-size:15px;overflow-wrap:anywhere;text-align:center}
 .vgm-mail:hover{color:#7FAAFF}
 .vgm-panel a:focus-visible,.vgm-panel button:focus-visible{outline:3px solid #FFB547;outline-offset:3px}
+
+/* sticky top bar (logo + Menu) */
+.vg-topbar{position:sticky;top:0;z-index:500;background:#080C16}
+html{scroll-padding-top:calc(var(--vg-topbar-h,78px) + 14px)}
 </style>
 <script type="application/ld+json">
 {
@@ -206,9 +210,9 @@ html.vgm-lock,html.vgm-lock body{overflow:hidden}
 <div style="background: #080C16; color: #EEF2FA">
 
 <!-- HEADER -->
-<div style="border-bottom: 1px solid #24304A">
+<div class="vg-topbar" style="border-bottom: 1px solid #24304A">
 <div style="max-width: 1160px; margin: 0 auto; padding: 14px clamp(16px, 5vw, 40px); display: flex; align-items: center; justify-content: space-between; gap: 12px 24px">
-<a href="#top" aria-label="VoltGuard Electrical, back to top" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #EEF2FA">
+<a href="/" class="vg-homelogo" aria-label="VoltGuard Electrical, back to top" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #EEF2FA">
 <span style="width: 44px; height: 44px; border-radius: 11px; background: #5B93FF; display: flex; align-items: center; justify-content: center; flex: 0 0 auto">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#080C16"><path d="M13.5 2 4 13.5h6.5L9.5 22 20 9.5h-6.5z"></path></svg>
 </span>
@@ -1253,9 +1257,9 @@ html.vgm-lock,html.vgm-lock body{overflow:hidden}
 <div style="background: #080C16; color: #EEF2FA">
 
 <!-- HEADER -->
-<div style="border-bottom: 1px solid #24304A">
+<div class="vg-topbar" style="border-bottom: 1px solid #24304A">
 <div style="max-width: 1160px; margin: 0 auto; padding: 14px clamp(16px, 5vw, 40px); display: flex; align-items: center; justify-content: space-between; gap: 12px 24px">
-<a href="#top" aria-label="VoltGuard Electrical, back to top" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #EEF2FA">
+<a href="/" class="vg-homelogo" aria-label="VoltGuard Electrical, back to top" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #EEF2FA">
 <span style="width: 44px; height: 44px; border-radius: 11px; background: #5B93FF; display: flex; align-items: center; justify-content: center; flex: 0 0 auto">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#080C16"><path d="M13.5 2 4 13.5h6.5L9.5 22 20 9.5h-6.5z"></path></svg>
 </span>
@@ -2062,6 +2066,30 @@ if (heart) {
     }
   });
   window.addEventListener('resize', function () { /* keep drawer open across rotation */ });
+})();
+</script>
+<script>
+/* sticky top bar: expose its height for anchor offset; logo link scrolls smoothly to the top of the home page */
+(function () {
+  var P = 'vg';
+  var bar = document.querySelector('.' + P + '-topbar');
+  function setH() { if (bar) document.documentElement.style.setProperty('--' + P + '-topbar-h', Math.round(bar.getBoundingClientRect().height) + 'px'); }
+  setH();
+  window.addEventListener('resize', setH);
+  window.addEventListener('load', setH);
+  if (bar && 'ResizeObserver' in window) { try { new ResizeObserver(setH).observe(bar); } catch (e) {} }
+  document.addEventListener('click', function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    var a = t.closest('a.' + P + '-homelogo');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var path = location.pathname;
+    var onHome = path === '/' || /(^|\/)index\.html$/.test(path);
+    if (!onHome) return;
+    e.preventDefault();
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, left: 0, behavior: reduce ? 'auto' : 'smooth' });
+    if (location.hash && history.replaceState) history.replaceState(null, '', path + location.search);
+  });
 })();
 </script>
 </body>
