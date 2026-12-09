@@ -57,6 +57,52 @@ td:last-child{font-family:'JetBrains Mono',ui-monospace,monospace;white-space:no
 .foot-in{max-width:860px;margin:0 auto;padding:24px 20px 30px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
 .foot a{color:#EEF2FA;padding:8px 0;display:inline-block;margin-right:18px}
 a:focus-visible{outline:3px solid #FFB547;outline-offset:3px}
+
+/* header nav (same as homepage: hidden on phones, shown from 900px) */
+.vg-nav{display:none;gap:4px 26px;font-size:15px}
+.vg-nav a{color:#C9D4E8;text-decoration:none;padding:12px 0}
+.vg-nav a:hover{color:#FFFFFF}
+@media (min-width:900px){.vg-nav{display:flex}}
+
+/* big-site menu */
+.vg-menubtn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;min-width:46px;padding:6px 16px;box-sizing:border-box;border:1px solid #5B93FF;border-radius:999px;background:transparent;color:#EEF2FA;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s ease}
+.vg-menubtn:hover{background:rgba(91,147,255,.14)}
+@media (max-width:359px){.vg-menubtn{padding:6px 12px}.vg-menubtn span{display:none}}
+html.vgm-lock,html.vgm-lock body{overflow:hidden}
+.vgm-back{position:fixed;inset:0;z-index:1000;background:rgba(2,6,14,.66);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}
+.vgm-panel{position:fixed;top:0;right:0;bottom:0;z-index:1001;width:min(86vw,420px);height:100vh;height:100dvh;box-sizing:border-box;display:flex;flex-direction:column;background:#0B1120;color:#EEF2FA;border-left:1px solid #24304A;box-shadow:-20px 0 60px rgba(0,0,0,.45);transform:translateX(100%);visibility:hidden;transition:transform .34s cubic-bezier(.22,.8,.26,1),visibility 0s linear .34s;overflow:hidden;font-family:'Archivo',system-ui,sans-serif;font-size:17px;line-height:1.4}
+@media (min-width:900px){.vgm-panel{width:clamp(420px,50vw,720px)}}
+.vgm-open .vgm-back{opacity:1;visibility:visible;transition:opacity .3s ease,visibility 0s}
+.vgm-open .vgm-panel{transform:none;visibility:visible;transition:transform .34s cubic-bezier(.22,.8,.26,1),visibility 0s}
+@media (prefers-reduced-motion: reduce){.vgm-back,.vgm-panel,.vgm-open .vgm-back,.vgm-open .vgm-panel{transition:none!important}}
+.vgm-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 16px 14px 20px;border-bottom:1px solid #24304A;flex:0 0 auto}
+.vgm-name{display:flex;align-items:center;gap:12px;min-width:0;font-family:'Archivo',system-ui,sans-serif;font-weight:800;font-size:20px;letter-spacing:-.02em;line-height:1.1;color:#EEF2FA}
+.vgm-name b{display:block;font-weight:inherit}.vgm-name small{display:block;margin-top:4px;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:500;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#9FB0CC}
+.vgm-close{flex:0 0 auto;width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #3A4A70;border-radius:999px;background:transparent;color:#EEF2FA;cursor:pointer}
+.vgm-close:hover{background:rgba(91,147,255,.14)}
+.vgm-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 20px 8px}
+.vgm-label{padding:12px 0 2px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#9FB0CC}
+.vgm-list{list-style:none;margin:0;padding:0}
+.vgm-list a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;padding:6px 2px;border-bottom:1px solid #24304A;color:#EEF2FA;text-decoration:none;font-family:'Archivo',system-ui,sans-serif;font-size:19px;font-weight:600;letter-spacing:-.01em}
+.vgm-list a svg{color:#5B93FF;flex:0 0 auto;transition:transform .2s ease}
+.vgm-list a:hover{color:#7FAAFF}
+.vgm-list a:hover svg{transform:translateX(4px)}
+.vgm-list.vgm-sub{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.vgm-list.vgm-sub a{min-height:46px;font-size:16px;font-weight:500;color:#C9D4E8}
+/* drawer: tighter link rows on phones/tablets so all 9 links fit without scrolling */
+@media (max-width:899px){.vgm-list a{min-height:48px;padding:3px 2px}}
+@media (min-width:900px){.vgm-list{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}.vgm-list.vgm-sub{column-gap:32px}}
+.vgm-contact{flex:0 0 auto;display:flex;flex-direction:column;gap:8px;padding:14px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid #24304A;background:#0F1626}
+.vgm-call{display:flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:8px 20px;box-sizing:border-box;border-radius:999px;background:#5B93FF;color:#060D1C;text-decoration:none;font-family:'Archivo',system-ui,sans-serif;font-weight:800;font-size:23px;letter-spacing:-.01em}
+.vgm-call:hover{background:#7FAAFF;color:#060D1C}
+.vgm-wa{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:6px 16px;box-sizing:border-box;border:1px solid #3A4A70;border-radius:999px;color:#EEF2FA;text-decoration:none;font-size:16px;font-weight:700}
+.vgm-wa:hover{background:rgba(91,147,255,.14);color:#EEF2FA}
+.vgm-mail{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;color:#C9D4E8;text-decoration:none;font-size:15px;overflow-wrap:anywhere;text-align:center}
+.vgm-mail:hover{color:#7FAAFF}
+.vgm-panel a:focus-visible,.vgm-panel button:focus-visible{outline:3px solid #FFB547;outline-offset:3px}
+
+/* sticky top bar (logo + Menu) */
+.vg-topbar{position:sticky;top:0;z-index:500;background:#080C16}
+html{scroll-padding-top:calc(var(--vg-topbar-h,78px) + 14px)}
 </style>
 <script type="application/ld+json">
 {
@@ -130,10 +176,21 @@ a:focus-visible{outline:3px solid #FFB547;outline-offset:3px}
 </script>
 </head>
 <body>
-<div class="bar"><div class="bar-in">
-<a class="brand" href="/"><span style="width:44px;height:44px;border-radius:11px;background:#5B93FF;display:flex;align-items:center;justify-content:center;flex:0 0 auto"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#080C16"><path d="M13.5 2 4 13.5h6.5L9.5 22 20 9.5h-6.5z"></path></svg></span><span>VoltGuard</span></a>
-<a class="tel" href="tel:+447508711874">07508 711874</a>
-</div></div>
+<div class="vg-topbar" style="border-bottom: 1px solid #24304A">
+<div style="max-width: 1160px; margin: 0 auto; padding: 14px clamp(16px, 5vw, 40px); display: flex; align-items: center; justify-content: space-between; gap: 12px 24px">
+<a href="/" class="vg-homelogo" aria-label="VoltGuard Electrical, home" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #EEF2FA">
+<span style="width: 44px; height: 44px; border-radius: 11px; background: #5B93FF; display: flex; align-items: center; justify-content: center; flex: 0 0 auto">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#080C16"><path d="M13.5 2 4 13.5h6.5L9.5 22 20 9.5h-6.5z"></path></svg>
+</span>
+<span style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-weight: 800; font-size: 22px; letter-spacing: -0.03em; line-height: 1">VoltGuard</span>
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: #9FB0CC; line-height: 1">Electrical · UK</span>
+</span>
+</a>
+<nav class="vg-nav" aria-label="Sections"><a href="/#services">Services</a><a href="/#fault">Fault finder</a><a href="/#work">Work</a><a href="/#areas">Areas</a><a href="/business">Business</a><a href="/#quote">Quote</a></nav>
+<button type="button" class="vg-menubtn" data-vg-menu-open aria-label="Open menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="vg-drawer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg><span>Menu</span></button>
+</div>
+</div>
 <main>
 <div class="eyebrow">Service · VoltGuard Electrical</div>
 <h1>EICR in London</h1>
@@ -160,5 +217,101 @@ a:focus-visible{outline:3px solid #FFB547;outline-offset:3px}
 <div>© 2026 VoltGuard Electrical · London and beyond.</div>
 <div><a href="/">Home</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/cookies">Cookies</a><a href="tel:+447508711874">07508 711874</a></div>
 </div></div>
+
+<!-- big-site menu drawer (standalone, outside the templated app root) -->
+<div id="vg-menu" class="vgm-root" data-menu-root>
+<div class="vgm-back" data-menu-close></div>
+<aside id="vg-drawer" class="vgm-panel" role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden="true">
+<div class="vgm-top"><div class="vgm-name"><span style="width:44px;height:44px;border-radius:11px;background:#5B93FF;display:flex;align-items:center;justify-content:center;flex:0 0 auto"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#080C16"><path d="M13.5 2 4 13.5h6.5L9.5 22 20 9.5h-6.5z"></path></svg></span><span style="min-width:0">VoltGuard<small>Electrical · UK</small></span><span></span></div><button type="button" class="vgm-close" data-menu-close aria-label="Close menu"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="vgm-body">
+<div class="vgm-label">Browse</div>
+<ul class="vgm-list"><li><a href="/business">For business<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a></li><li><a href="/insurance">For insurers<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a></li><li><a href="/#quote">Get a quote<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a></li><li><a href="/#services">Services &amp; prices<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a></li><li><a href="/#fault">Fault finder<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a></li><li><a href="/#qualified">Qualifications<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a></li><li><a href="/#work">Recent work<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a></li><li><a href="/#areas">Areas we cover<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a></li><li><a href="/#community">Community<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a></li></ul>
+</div>
+<div class="vgm-contact">
+<a class="vgm-call" href="tel:+447508711874"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Call 07508 711874</span></a>
+<a class="vgm-wa" href="https://wa.me/447508711874?text=Hi%2C%20I%20need%20an%20electrician"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 8.5c.2 3 2.6 5.7 5.9 6.6l1.3-1.4-2-1-1 .8c-1-.4-1.9-1.3-2.3-2.3l.8-1-1-2z"/></svg><span>WhatsApp us</span></a>
+<a class="vgm-mail" href="mailto:info@volt-guard.co.uk"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 7 9 6.5L21 7"/></svg><span>info@volt-guard.co.uk</span></a>
+</div>
+</aside>
+</div>
+<script>
+(function () {
+  var P = 'vg';
+  var root = document.getElementById(P + '-menu');
+  if (!root) return;
+  var panel = document.getElementById(P + '-drawer');
+  var openCls = P + 'm-open', lockCls = P + 'm-lock';
+  var lastFocus = null, isOpen = false;
+  function openers() { return document.querySelectorAll('[data-vg-menu-open]'); }
+  function setExpanded(v) { var o = openers(); for (var i = 0; i < o.length; i++) o[i].setAttribute('aria-expanded', v ? 'true' : 'false'); }
+  function openMenu(from) {
+    if (isOpen) return;
+    isOpen = true; lastFocus = from || document.activeElement;
+    var sbw = window.innerWidth - document.documentElement.clientWidth;
+    if (sbw > 0) document.body.style.paddingRight = sbw + 'px';
+    document.documentElement.classList.add(lockCls);
+    root.classList.add(openCls);
+    panel.setAttribute('aria-hidden', 'false');
+    setExpanded(true);
+    var c = panel.querySelector('.' + P + 'm-close');
+    setTimeout(function () { if (c) c.focus(); }, 30);
+  }
+  function closeMenu(restore) {
+    if (!isOpen) return;
+    isOpen = false;
+    root.classList.remove(openCls);
+    document.documentElement.classList.remove(lockCls);
+    document.body.style.paddingRight = '';
+    panel.setAttribute('aria-hidden', 'true');
+    setExpanded(false);
+    if (restore && lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    var op = t.closest('[data-vg-menu-open]');
+    if (op) { e.preventDefault(); isOpen ? closeMenu(true) : openMenu(op); return; }
+    if (!isOpen) return;
+    if (t.closest('[data-menu-close]')) { e.preventDefault(); closeMenu(true); return; }
+    var a = t.closest('#' + P + '-drawer a[href]');
+    if (a) closeMenu(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!isOpen) return;
+    if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); closeMenu(true); return; }
+    if (e.key === 'Tab') {
+      var f = panel.querySelectorAll('a[href],button'); if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (!panel.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  window.addEventListener('resize', function () { /* keep drawer open across rotation */ });
+})();
+</script>
+<script>
+/* sticky top bar: expose its height for anchor offset; logo link scrolls smoothly to the top of the home page */
+(function () {
+  var P = 'vg';
+  var bar = document.querySelector('.' + P + '-topbar');
+  function setH() { if (bar) document.documentElement.style.setProperty('--' + P + '-topbar-h', Math.round(bar.getBoundingClientRect().height) + 'px'); }
+  setH();
+  window.addEventListener('resize', setH);
+  window.addEventListener('load', setH);
+  if (bar && 'ResizeObserver' in window) { try { new ResizeObserver(setH).observe(bar); } catch (e) {} }
+  document.addEventListener('click', function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    var a = t.closest('a.' + P + '-homelogo');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var path = location.pathname;
+    var onHome = path === '/' || /(^|\/)index\.html$/.test(path);
+    if (!onHome) return;
+    e.preventDefault();
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, left: 0, behavior: reduce ? 'auto' : 'smooth' });
+    if (location.hash && history.replaceState) history.replaceState(null, '', path + location.search);
+  });
+})();
+</script>
 </body>
 </html>
