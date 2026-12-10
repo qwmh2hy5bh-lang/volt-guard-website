@@ -155,6 +155,17 @@ html{scroll-padding-top:calc(var(--vg-topbar-h,78px) + 14px)}
 .rc-btn{display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;padding:10px 18px;text-decoration:none}
 .rc-fine{margin:10px 0 0;text-align:center;font-size:13.5px;color:#9FB0CC}
 .rc-note{margin:14px 0 0;max-width:720px;font-size:15px;color:#9FB0CC}
+
+/* photo upload */
+.up{display:grid;gap:10px;border:1px dashed #6B7FA6;border-radius:12px;padding:14px;min-width:0}
+.up-h{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:#EEF2FA;flex-wrap:nowrap}
+.up-h svg{color:#FFB547}
+.up-h .nw{white-space:nowrap}
+.up input[type=file]{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;min-height:46px;padding:8px 10px;font-size:15px;cursor:pointer;background:#080C16;color:#EEF2FA;border:1px solid #6B7FA6;border-radius:10px}
+.up input[type=file]::file-selector-button{margin-right:10px;padding:8px 14px;border-radius:8px;border:1px solid #6B7FA6;background:#0F1626;color:#EEF2FA;font-weight:600;cursor:pointer}
+.up .pv{display:flex;flex-wrap:wrap;gap:8px}
+.up .pv img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid #24304A}
+.up .h{margin:0;font-size:13.5px;color:#9FB0CC}
 </style>
 </head>
 <body>
@@ -235,12 +246,20 @@ html{scroll-padding-top:calc(var(--vg-topbar-h,78px) + 14px)}
 
 <section class="wrap sec" id="account" aria-labelledby="b-acc" style="padding-bottom: clamp(56px, 8vw, 104px)">
 <p class="kick">Open a business account</p><h2 class="h2" id="b-acc">Tell us about your sites.</h2>
-<div style="max-width: 720px"><form name="business" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="bot-field" class="card form">
+<div style="max-width: 720px"><form enctype="multipart/form-data" name="business" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="bot-field" class="card form">
 <input type="hidden" name="form-name" value="business">
 <input type="hidden" name="request" value="General enquiry">
 <input type="hidden" name="subject" value="VoltGuard – For business enquiry">
 <p hidden><label>Leave this empty <input name="bot-field"></label></p>
 <label>Company name<input name="company" type="text" required autocomplete="organization"></label><label>Your name and role<input name="name" type="text" required autocomplete="name"></label><label>Phone<input name="phone" type="tel" required autocomplete="tel"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Type of business<select name="type" required><option value="">Choose one</option><option>Letting agent / landlord</option><option>Block / property manager</option><option>Restaurant / café</option><option>Shop / office</option><option>Other</option></select></label><label>Number of sites<input name="sites" type="number"></label>
+<div class="up">
+<div class="up-h"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7H8l1.5-2h5L16 7h3.5A1.5 1.5 0 0 1 21 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Photos of the problem <span class="nw">(optional, up to 3)</span></span></div>
+<input type="file" name="photo1" accept="image/*" aria-label="Photo 1 (optional)">
+<input type="file" name="photo2" accept="image/*" aria-label="Photo 2 (optional)">
+<input type="file" name="photo3" accept="image/*" aria-label="Photo 3 (optional)">
+<div class="pv" aria-live="polite"></div>
+<p class="h">A quick photo helps us quote accurately and bring the right parts. <span class="nw">Max 8MB total.</span></p>
+</div>
 <label style="flex-direction: row; align-items: flex-start; gap: 12px; font-size: 14.5px"><input name="consent" type="checkbox" required style="width: 22px; height: 22px; min-height: 0; flex: 0 0 auto; margin: 2px 0 0"><span>I agree to VoltGuard using these details to reply to my enquiry, as set out in the <a href="/privacy">privacy policy</a>.</span></label>
 <button type="submit" class="btn">Request a call back</button>
 </form></div>
@@ -407,6 +426,29 @@ sl.addEventListener('input', vol); vol();
       var f = document.querySelector('input[name="request"]');
       if (f) f.value = a.getAttribute('data-ratecard');
     });
+  });
+})();
+</script>
+<script>
+(function () {
+  /* photo upload thumbnails: every upload block on the page */
+  var blocks = document.querySelectorAll('.up');
+  [].forEach.call(blocks, function (block) {
+    var inputs = block.querySelectorAll('input[type=file]');
+    var pv = block.querySelector('.pv'); if (!pv) return;
+    var urls = [];
+    function render() {
+      urls.forEach(function (u) { try { URL.revokeObjectURL(u); } catch (e) {} });
+      urls = []; pv.innerHTML = '';
+      [].forEach.call(inputs, function (q) {
+        var f = q.files && q.files[0];
+        if (f && /^image\//.test(f.type)) {
+          var u = URL.createObjectURL(f); urls.push(u);
+          var im = document.createElement('img'); im.alt = 'Preview of your photo'; im.src = u; pv.appendChild(im);
+        }
+      });
+    }
+    [].forEach.call(inputs, function (inp) { inp.addEventListener('change', render); });
   });
 })();
 </script>
