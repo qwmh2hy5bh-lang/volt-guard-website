@@ -122,6 +122,11 @@ html{scroll-padding-top:calc(var(--vg-topbar-h,78px) + 14px)}
 .up .pv{display:flex;flex-wrap:wrap;gap:8px}
 .up .pv img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid #24304A}
 .up .h{margin:0;font-size:13.5px;color:#9FB0CC}
+
+/* savings under discounted half/full day prices */
+.sv-val{display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right;min-width:0}
+.sv-was{font-family:'JetBrains Mono', ui-monospace, monospace;font-size:14px;color:#9FB0CC;text-decoration:line-through;white-space:nowrap;line-height:1.2}
+.sv-save{font-family:'JetBrains Mono', ui-monospace, monospace;font-size:12px;font-weight:700;letter-spacing:.02em;padding:2px 8px;border-radius:6px;white-space:nowrap;line-height:1.4;background:#FFB547;color:#1A1206}
 </style>
 <script type="application/ld+json">
 {
@@ -440,7 +445,7 @@ html{scroll-padding-top:calc(var(--vg-topbar-h,78px) + 14px)}
 <sc-if style="display: contents;">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding: 13px 0; border-bottom: 1px solid #24304A">
 <span style="font-size: 16px; color: #C9D4E8">Half day<sc-if style="display: contents;"><span style="display: block; font-size: 13.5px; color: #9FB0CC">4 hours, 5% off</span></sc-if></span>
-<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 17px; font-weight: 500; white-space: nowrap; color: #EEF2FA">£304</span>
+<span class="sv-val"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 17px; font-weight: 500; white-space: nowrap; color: #EEF2FA">£304</span><sc-if style="display: contents;"><s class="sv-was" aria-label="Undiscounted price">£320</s></sc-if><sc-if style="display: contents;"><span class="sv-save">You save £16</span></sc-if></span>
 </div>
 </sc-if>
 
@@ -448,7 +453,7 @@ html{scroll-padding-top:calc(var(--vg-topbar-h,78px) + 14px)}
 <sc-if style="display: contents;">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding: 13px 0; border-bottom: 1px solid #24304A">
 <span style="font-size: 16px; color: #C9D4E8">Full day<sc-if style="display: contents;"><span style="display: block; font-size: 13.5px; color: #9FB0CC">8 hours, 10% off</span></sc-if></span>
-<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 17px; font-weight: 500; white-space: nowrap; color: #EEF2FA">£576</span>
+<span class="sv-val"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 17px; font-weight: 500; white-space: nowrap; color: #EEF2FA">£576</span><sc-if style="display: contents;"><s class="sv-was" aria-label="Undiscounted price">£640</s></sc-if><sc-if style="display: contents;"><span class="sv-save">You save £64</span></sc-if></span>
 </div>
 </sc-if>
 </sc-for>
@@ -773,7 +778,7 @@ html{scroll-padding-top:calc(var(--vg-topbar-h,78px) + 14px)}
 <sc-if style="display: contents;">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding: 13px 0; border-bottom: 1px solid #24304A">
 <span style="font-size: 16px; color: #C9D4E8">Half day<sc-if style="display: contents;"><span style="display: block; font-size: 13.5px; color: #9FB0CC">4 hours, 5% off</span></sc-if></span>
-<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 17px; font-weight: 500; white-space: nowrap; color: #EEF2FA">£304</span>
+<span class="sv-val"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 17px; font-weight: 500; white-space: nowrap; color: #EEF2FA">£304</span><sc-if style="display: contents;"><s class="sv-was" aria-label="Undiscounted price">£320</s></sc-if><sc-if style="display: contents;"><span class="sv-save">You save £16</span></sc-if></span>
 </div>
 </sc-if>
 
@@ -781,7 +786,7 @@ html{scroll-padding-top:calc(var(--vg-topbar-h,78px) + 14px)}
 <sc-if style="display: contents;">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding: 13px 0; border-bottom: 1px solid #24304A">
 <span style="font-size: 16px; color: #C9D4E8">Full day<sc-if style="display: contents;"><span style="display: block; font-size: 13.5px; color: #9FB0CC">8 hours, 10% off</span></sc-if></span>
-<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 17px; font-weight: 500; white-space: nowrap; color: #EEF2FA">£576</span>
+<span class="sv-val"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 17px; font-weight: 500; white-space: nowrap; color: #EEF2FA">£576</span><sc-if style="display: contents;"><s class="sv-was" aria-label="Undiscounted price">£640</s></sc-if><sc-if style="display: contents;"><span class="sv-save">You save £64</span></sc-if></span>
 </div>
 </sc-if>
 </sc-for>
@@ -838,7 +843,7 @@ html{scroll-padding-top:calc(var(--vg-topbar-h,78px) + 14px)}
 <sc-if style="display: contents;">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding: 13px 0; border-bottom: 1px solid #24304A">
 <span style="font-size: 16px; color: #C9D4E8">Half day<sc-if style="display: contents;"><span style="display: block; font-size: 13.5px; color: #9FB0CC">4 hours, 5% off</span></sc-if></span>
-<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 17px; font-weight: 500; white-space: nowrap; color: #EEF2FA">£304</span>
+<span class="sv-val"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 17px; font-weight: 500; white-space: nowrap; color: #EEF2FA">£304</span><sc-if style="display: contents;"><s class="sv-was" aria-label="Undiscounted price">£320</s></sc-if><sc-if style="display: contents;"><span class="sv-save">You save £16</span></sc-if></span>
 </div>
 </sc-if>
 
@@ -846,7 +851,7 @@ html{scroll-padding-top:calc(var(--vg-topbar-h,78px) + 14px)}
 <sc-if style="display: contents;">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding: 13px 0; border-bottom: 1px solid #24304A">
 <span style="font-size: 16px; color: #C9D4E8">Full day<sc-if style="display: contents;"><span style="display: block; font-size: 13.5px; color: #9FB0CC">8 hours, 10% off</span></sc-if></span>
-<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 17px; font-weight: 500; white-space: nowrap; color: #EEF2FA">£576</span>
+<span class="sv-val"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 17px; font-weight: 500; white-space: nowrap; color: #EEF2FA">£576</span><sc-if style="display: contents;"><s class="sv-was" aria-label="Undiscounted price">£640</s></sc-if><sc-if style="display: contents;"><span class="sv-save">You save £64</span></sc-if></span>
 </div>
 </sc-if>
 </sc-for>
@@ -903,7 +908,7 @@ html{scroll-padding-top:calc(var(--vg-topbar-h,78px) + 14px)}
 <sc-if style="display: contents;">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding: 13px 0; border-bottom: 1px solid #24304A">
 <span style="font-size: 16px; color: #C9D4E8">Half day<sc-if style="display: contents;"><span style="display: block; font-size: 13.5px; color: #9FB0CC">4 hours, 5% off</span></sc-if></span>
-<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 17px; font-weight: 500; white-space: nowrap; color: #EEF2FA">£304</span>
+<span class="sv-val"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 17px; font-weight: 500; white-space: nowrap; color: #EEF2FA">£304</span><sc-if style="display: contents;"><s class="sv-was" aria-label="Undiscounted price">£320</s></sc-if><sc-if style="display: contents;"><span class="sv-save">You save £16</span></sc-if></span>
 </div>
 </sc-if>
 
@@ -911,7 +916,7 @@ html{scroll-padding-top:calc(var(--vg-topbar-h,78px) + 14px)}
 <sc-if style="display: contents;">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding: 13px 0; border-bottom: 1px solid #24304A">
 <span style="font-size: 16px; color: #C9D4E8">Full day<sc-if style="display: contents;"><span style="display: block; font-size: 13.5px; color: #9FB0CC">8 hours, 10% off</span></sc-if></span>
-<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 17px; font-weight: 500; white-space: nowrap; color: #EEF2FA">£576</span>
+<span class="sv-val"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 17px; font-weight: 500; white-space: nowrap; color: #EEF2FA">£576</span><sc-if style="display: contents;"><s class="sv-was" aria-label="Undiscounted price">£640</s></sc-if><sc-if style="display: contents;"><span class="sv-save">You save £64</span></sc-if></span>
 </div>
 </sc-if>
 </sc-for>
@@ -1431,7 +1436,7 @@ html{scroll-padding-top:calc(var(--vg-topbar-h,78px) + 14px)}
 <sc-if data-b-value="{{r.item}}">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding: 13px 0; border-bottom: 1px solid #24304A">
 <span style="font-size: 16px; color: #C9D4E8">{{r.k}}<sc-if data-b-value="{{r.sub}}"><span style="display: block; font-size: 13.5px; color: #9FB0CC">{{r.sub}}</span></sc-if></span>
-<span data-b-style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: {{r.size}}; font-weight: 500; white-space: nowrap; color: {{r.col}}">{{r.v}}</span>
+<span class="sv-val"><span data-b-style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: {{r.size}}; font-weight: 500; white-space: nowrap; color: {{r.col}}">{{r.v}}</span><sc-if data-b-value="{{r.was}}"><s class="sv-was" aria-label="Undiscounted price">{{r.was}}</s></sc-if><sc-if data-b-value="{{r.save}}"><span class="sv-save">{{r.save}}</span></sc-if></span>
 </div>
 </sc-if>
 </sc-for>
@@ -1822,6 +1827,9 @@ var money = function (n) {
 n = Math.round((inc ? n * 1.2 : n) * 100) / 100;
 return '£' + n.toLocaleString('en-GB', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 };
+var rnd = function (n) { return Math.round((inc ? n * 1.2 : n) * 100) / 100; };
+var fmt = function (n) { return '£' + n.toLocaleString('en-GB', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); };
+var saveRow = function (k, full, disc, sub) { var w = rnd(full), d = rnd(disc); var x = row(k, fmt(d), sub); x.was = fmt(w); x.save = 'You save ' + fmt(Math.round((w - d) * 100) / 100); return x; };
 var row = function (k, v, sub, strong) { return { item: true, head: false, k: k, v: v, sub: sub || '', col: strong ? '#7FAAFF' : '#EEF2FA', size: strong ? '19px' : '17px' }; };
 var head = function (k) { return { item: false, head: true, k: k, v: '', sub: '', col: '', size: '' }; };
 var HOURLY_NOTES = [
@@ -1835,8 +1843,8 @@ var r = RATES[slotIdx];
 return [
 row('First hour', money(r), 'Minimum charge · ' + SLOTS[slotIdx].when, true),
 row('Each extra half hour', money(r / 2)),
-row('Half day', money(r * 4 * 0.95), '4 hours, 5% off'),
-row('Full day', money(r * 8 * 0.9), '8 hours, 10% off')
+saveRow('Half day', r * 4, r * 4 * 0.95, '4 hours, 5% off'),
+saveRow('Full day', r * 8, r * 8 * 0.9, '8 hours, 10% off')
 ];
 };
 var eicrRows = function () {
