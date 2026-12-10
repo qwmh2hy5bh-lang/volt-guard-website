@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Electrician for Business | VoltGuard Electrical London</title>
-<meta name="description" content="Electrician for letting agents, block managers, restaurants, shops and offices across London. Clear hourly rates, volume discounts, maintenance contracts and 14-day account terms.">
+<meta name="description" content="Electrician for letting agents, block managers, restaurants, shops and offices across London. Fixed prices for clear jobs, portfolio rates on request, volume discounts, maintenance contracts and 14-day account terms.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#080C16">
 <link rel="canonical" href="https://volt-guard.co.uk/business">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://volt-guard.co.uk/business">
 <meta property="og:title" content="Electrician for Business | VoltGuard Electrical London">
-<meta property="og:description" content="Electrician for letting agents, block managers, restaurants, shops and offices across London. Clear hourly rates, volume discounts, maintenance contracts and 14-day account terms.">
+<meta property="og:description" content="Electrician for letting agents, block managers, restaurants, shops and offices across London. Fixed prices for clear jobs, portfolio rates on request, volume discounts, maintenance contracts and 14-day account terms.">
 <meta property="og:image" content="https://volt-guard.co.uk/og-image.jpg">
 <meta property="og:locale" content="en_GB">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -141,6 +141,20 @@ html.vgm-lock,html.vgm-lock body{overflow:hidden}
 /* sticky top bar (logo + Menu) */
 .vg-topbar{position:sticky;top:0;z-index:500;background:#080C16}
 html{scroll-padding-top:calc(var(--vg-topbar-h,78px) + 14px)}
+
+/* rate card panel */
+.rc{margin-top:18px;max-width:720px;background:#0F1626;border:1px solid #24304A;border-radius:18px;padding:clamp(18px,3vw,30px);box-shadow:inset 0 3px 0 #FFB547}
+.rc-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9FB0CC}
+.rc-chip{border:1px solid #FFB547;border-radius:999px;padding:4px 12px;color:#FFB547;white-space:nowrap}
+.rc-list{list-style:none;margin:14px 0 0;padding:0}
+.rc-list li{display:flex;gap:14px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #24304A;color:#EEF2FA;line-height:1.4}
+.rc-list li:last-child{border-bottom:0}
+.rc-list svg{flex:0 0 auto;color:#FFB547;margin-top:1px}
+.rc-trust{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.rc-trust span{font-size:13.5px;padding:5px 12px;border:1px solid #3A4A6B;border-radius:999px;color:#C9D4E8}
+.rc-btn{display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;padding:10px 18px;text-decoration:none}
+.rc-fine{margin:10px 0 0;text-align:center;font-size:13.5px;color:#9FB0CC}
+.rc-note{margin:14px 0 0;max-width:720px;font-size:15px;color:#9FB0CC}
 </style>
 </head>
 <body>
@@ -179,17 +193,14 @@ html{scroll-padding-top:calc(var(--vg-topbar-h,78px) + 14px)}
 </section>
 
 <section class="wrap sec" aria-labelledby="b-rates">
-<p class="kick">Business rates</p><h2 class="h2" id="b-rates">Clear rates, no surprises.</h2>
-<div class="card" style="margin-top: 18px; max-width: 720px">
-<div class="seg vat" role="group" aria-label="Show prices" style="grid-template-columns: 1fr 1fr; margin-bottom: 10px"><button type="button" data-vat="0" aria-pressed="true">ex VAT</button><button type="button" data-vat="1" aria-pressed="false">inc VAT</button></div>
-<div class="seg slot" role="group" aria-label="Time of day" style="grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 4px"><button type="button" data-slot="0" aria-pressed="true">Weekday</button><button type="button" data-slot="1" aria-pressed="false">Evening</button><button type="button" data-slot="2" aria-pressed="false">Weekend</button><button type="button" data-slot="3" aria-pressed="false">Night</button></div>
-<div id="rates" aria-live="polite">
-<div class="row"><span class="k">First hour<small id="r-when">Minimum charge · Mon–Fri 8am–5pm</small></span><span class="v" id="r0" style="color: #7FAAFF; font-size: 19px">£80</span></div>
-<div class="row"><span class="k">Each extra half hour</span><span class="v" id="r1">£40</span></div>
-<div class="row"><span class="k">Half day<small>4 hours, 5% off</small></span><span class="v" id="r2">£304</span></div>
-<div class="row"><span class="k">Full day<small>8 hours, 10% off</small></span><span class="v" id="r3">£576</span></div>
-</div>
-<p class="note">The minimum charge is one hour (this covers the engineer's time, labour, travel and fuel). If the job takes 10 minutes, you still pay for the full first hour. After that, time is charged in half-hour steps.</p><p class="note">Parts and materials are charged on top. No extra charge for parking, Congestion Charge or ULEZ.</p><p class="note">If we investigate and you decide not to go ahead, you still pay for the time spent, with the one-hour minimum.</p><p class="note">EICRs have fixed prices. Larger jobs get a fixed price after a free survey.</p>
+<p class="kick">Portfolio rates</p><h2 class="h2" id="b-rates">Portfolio rates on request.</h2>
+<p class="lead" style="margin-top: 8px">Looking after more than one property? Tell us about your portfolio and we'll put together rates to suit. Up to 10% off for agents and landlords.</p>
+<div class="rc">
+<div class="rc-top"><span>VoltGuard</span><span class="rc-chip">On request</span></div>
+<ul class="rc-list"><li><svg class="rc-i" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><span>Multi-property discounts, up to 10% off labour</span></li><li><svg class="rc-i" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><span>Priority booking for contract customers</span></li><li><svg class="rc-i" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><span>One monthly VAT invoice across all your sites</span></li><li><svg class="rc-i" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><span>Fixed prices for EICRs and planned work, agreed in writing</span></li><li><svg class="rc-i" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><span>No extra charge for parking, Congestion Charge or ULEZ</span></li></ul>
+<div class="rc-trust"><span>£2M public liability</span><span>12-month workmanship guarantee</span><span>Fixed quotes in writing</span></div>
+<a class="btn rc-btn" href="#account" data-ratecard="Portfolio rates">Get portfolio rates</a>
+<p class="rc-fine">One form, 60 seconds.</p>
 </div>
 </section>
 
@@ -200,16 +211,16 @@ html{scroll-padding-top:calc(var(--vg-topbar-h,78px) + 14px)}
 <label for="jobs" style="display: flex; justify-content: space-between; align-items: baseline; font-size: 16px; color: #C9D4E8">Jobs a month <output id="jobs-out" for="jobs" style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 26px; font-weight: 500; color: #FFB547">4</output></label>
 <input type="range" id="jobs" min="1" max="12" step="1" value="4" style="margin-top: 10px">
 <div class="tiers"><div id="t0"><b>0%</b>1–2 jobs</div><div id="t1" class="on"><b>5%</b>3–5 jobs</div><div id="t2"><b>10%</b>6+ jobs</div></div>
-<div class="save"><p style="margin: 0; font-size: 14px; color: #9FB0CC">You'd save around</p><p class="big" id="save">£192</p><p style="margin: 0; font-size: 14px; color: #9FB0CC">a year</p><p id="next" style="margin: 12px 0 0; font-size: 14.5px; color: #FFB547">2 more jobs a month and you unlock 10% off</p></div>
-<a href="#account" class="btn" style="display: flex; align-items: center; justify-content: center; text-align: center; box-sizing: border-box; padding: 10px 18px; text-decoration: none; margin-top: 18px">Start saving: open a business account</a>
+<div class="save"><p style="margin: 0; font-size: 14px; color: #9FB0CC">Your discount</p><p class="big" id="save"> 5%</p><p style="margin: 0; font-size: 14px; color: #9FB0CC">off labour</p><p id="next" style="margin: 12px 0 0; font-size: 14.5px; color: #FFB547">2 more jobs a month and you unlock 10% off</p></div>
+<a href="#account" class="btn" style="display: flex; align-items: center; justify-content: center; text-align: center; box-sizing: border-box; padding: 10px 18px; text-decoration: none; margin-top: 18px">Get portfolio rates: open a business account</a>
 </div>
 <div class="dash" style="max-width: 720px; box-sizing: border-box">Want it locked in? A <b style="color: #FFFFFF">maintenance contract</b> gets you 10% off every month, plus priority booking.</div>
-<p class="note" style="max-width: 720px">Savings based on a one-hour weekday job at £80 ex VAT. Discounts apply to labour only. One discount per job.</p>
+<p class="note" style="max-width: 720px">Discounts apply to labour only. One discount per job.</p>
 </section>
 
 <section class="wrap sec" aria-labelledby="b-con">
 <p class="kick">Maintenance contracts</p><h2 class="h2" id="b-con">Planned maintenance.</h2>
-<ul class="list"><li>10% off our hourly rates</li><li>Priority booking for contract customers</li><li>Scheduled visits agreed with you</li><li>One monthly VAT invoice across all your sites</li><li>Certificates and reports emailed and kept on file</li></ul>
+<ul class="list"><li>10% off our labour rates</li><li>Priority booking for contract customers</li><li>Scheduled visits agreed with you</li><li>One monthly VAT invoice across all your sites</li><li>Certificates and reports emailed and kept on file</li></ul>
 <p class="note" style="font-size: 15px">Priced per site, depending on size and visit frequency.</p>
 </section>
 
@@ -226,6 +237,7 @@ html{scroll-padding-top:calc(var(--vg-topbar-h,78px) + 14px)}
 <p class="kick">Open a business account</p><h2 class="h2" id="b-acc">Tell us about your sites.</h2>
 <div style="max-width: 720px"><form name="business" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="bot-field" class="card form">
 <input type="hidden" name="form-name" value="business">
+<input type="hidden" name="request" value="General enquiry">
 <input type="hidden" name="subject" value="VoltGuard – For business enquiry">
 <p hidden><label>Leave this empty <input name="bot-field"></label></p>
 <label>Company name<input name="company" type="text" required autocomplete="organization"></label><label>Your name and role<input name="name" type="text" required autocomplete="name"></label><label>Phone<input name="phone" type="tel" required autocomplete="tel"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Type of business<select name="type" required><option value="">Choose one</option><option>Letting agent / landlord</option><option>Block / property manager</option><option>Restaurant / café</option><option>Shop / office</option><option>Other</option></select></label><label>Number of sites<input name="sites" type="number"></label>
@@ -277,33 +289,18 @@ html{scroll-padding-top:calc(var(--vg-topbar-h,78px) + 14px)}
 </div>
 <script>
 (function () {
-var RATES = [80, 105, 110, 135], WHEN = ['Mon–Fri 8am–5pm', 'Mon–Fri 5pm–9pm', 'Weekends & bank holidays', 'Every day 9pm–8am'];
-var inc = false, slot = 0;
-function money(n) { n = Math.round((inc ? n * 1.2 : n) * 100) / 100; return '£' + n.toLocaleString('en-GB', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
-function rates() {
-  var r = RATES[slot];
-  document.getElementById('r0').textContent = money(r);
-  document.getElementById('r1').textContent = money(r / 2);
-  document.getElementById('r2').textContent = money(r * 4 * 0.95);
-  document.getElementById('r3').textContent = money(r * 8 * 0.9);
-  document.getElementById('r-when').textContent = 'Minimum charge · ' + WHEN[slot];
-  [].forEach.call(document.querySelectorAll('[data-vat]'), function (b) { b.setAttribute('aria-pressed', String(+b.dataset.vat === (inc ? 1 : 0))); });
-  [].forEach.call(document.querySelectorAll('[data-slot]'), function (b) { b.setAttribute('aria-pressed', String(+b.dataset.slot === slot)); });
-}
-[].forEach.call(document.querySelectorAll('[data-vat]'), function (b) { b.addEventListener('click', function () { inc = b.dataset.vat === '1'; rates(); }); });
-[].forEach.call(document.querySelectorAll('[data-slot]'), function (b) { b.addEventListener('click', function () { slot = +b.dataset.slot; rates(); }); });
 var sl = document.getElementById('jobs');
 function vol() {
   var n = +sl.value, d = n >= 6 ? 0.10 : n >= 3 ? 0.05 : 0, t = n >= 6 ? 2 : n >= 3 ? 1 : 0;
   document.getElementById('jobs-out').textContent = n;
-  document.getElementById('save').textContent = '£' + Math.round(n * 80 * d * 12).toLocaleString('en-GB');
+  document.getElementById('save').textContent = Math.round(d * 100) + '%';
   for (var i = 0; i < 3; i++) document.getElementById('t' + i).className = i === t ? 'on' : '';
   var nx = document.getElementById('next');
   if (n < 3) nx.textContent = (3 - n) + ' more job' + (3 - n > 1 ? 's' : '') + ' a month and you unlock 5% off';
   else if (n < 6) nx.textContent = (6 - n) + ' more job' + (6 - n > 1 ? 's' : '') + ' a month and you unlock 10% off';
   else nx.textContent = "You're on our best rate";
 }
-sl.addEventListener('input', vol); rates(); vol();
+sl.addEventListener('input', vol); vol();
 })();
 </script>
 
@@ -399,6 +396,17 @@ sl.addEventListener('input', vol); rates(); vol();
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: 0, left: 0, behavior: reduce ? 'auto' : 'smooth' });
     if (location.hash && history.replaceState) history.replaceState(null, '', path + location.search);
+  });
+})();
+</script>
+<script>
+(function () {
+  /* rate card buttons tag the enquiry so we know where it came from */
+  [].forEach.call(document.querySelectorAll('[data-ratecard]'), function (a) {
+    a.addEventListener('click', function () {
+      var f = document.querySelector('input[name="request"]');
+      if (f) f.value = a.getAttribute('data-ratecard');
+    });
   });
 })();
 </script>
