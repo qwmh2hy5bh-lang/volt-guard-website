@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="night"><stop stop-color="#094d9f"/><stop offset=".76" stop-color="#051737"/><stop offset="1" stop-color="#020b20"/></radialGradient>
+    <linearGradient id="ice" x1="0" x2=".65" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#50eeff"/><stop offset="1" stop-color="#2079ff"/></linearGradient>
+    <filter id="neon" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.3"/></filter>
+    <path id="bolt" d="M42 7 13 36H29L20 57 51 26H35Z"/>
+  </defs>
+  <path fill="url(#night)" d="M0 0H64V64H0Z"/>
+  <use href="#bolt" stroke="#008aff" stroke-width="5" filter="url(#neon)" fill="#00aaff"/>
+  <use href="#bolt" fill="url(#ice)" stroke="#daffff" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>

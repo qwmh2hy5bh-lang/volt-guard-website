@@ -1,3 +1,11 @@
-/voltguard.vcf
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'
+/assets/*
+  Cache-Control: public, max-age=86400, must-revalidate
+/VoltGuard-Electrical.vcf
   Content-Type: text/vcard; charset=utf-8
   Content-Disposition: attachment; filename="VoltGuard-Electrical.vcf"

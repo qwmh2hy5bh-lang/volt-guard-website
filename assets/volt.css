@@ -1,0 +1,78 @@
+/* Shared credentials and compact contact dock */
+.credentials{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;color:#e1f1ff;font-size:.93rem}
+.credentials li{display:flex;align-items:flex-start;gap:10px}
+.credentials .ico{color:#68f6bd;stroke-width:2.7;width:19px;height:19px;margin-top:.16em;filter:drop-shadow(0 0 5px #51ffba42)}
+@media(max-width:760px){.credentials{grid-template-columns:1fr;gap:12px;font-size:.88rem}}
+.quick{position:fixed;right:var(--orb-edge);bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;align-items:center;z-index:8;pointer-events:none}
+.quick>*{pointer-events:auto}
+.glass-call,#open-volt{position:relative;display:grid;place-items:center;width:var(--orb);height:var(--orb);border-radius:50%;
+ color:#a2eeff;background:radial-gradient(ellipse at 33% 0%,#73d8ff45,#0957c324 50%,#030f2988),#02102491;
+ border:1px solid #6cc5ffb5;backdrop-filter:blur(13px) saturate(150%);-webkit-backdrop-filter:blur(13px) saturate(150%);
+ box-shadow:inset 0 1px 2px #adfaff7d,inset 0 -4px 14px #118cff3d,0 4px 18px #0008,0 0 15px #0677f63d;
+ -webkit-tap-highlight-color:transparent;transition:filter .16s,background-color .16s}
+.glass-call{display:none;color:#87f9cf;border-color:#61efc6ae;background:linear-gradient(145deg,#28bea74d,#051a3399),#031a2e88;box-shadow:inset 0 2px 5px #9fffe643,0 5px 20px #00162899,0 0 14px #12c4ac26}
+.glass-call .ico{width:46%;height:46%;stroke-width:2;filter:drop-shadow(0 0 6px #79fddb99)}
+.glass-call:is(:active,:hover,:focus-visible),#open-volt:is(:active,:hover,:focus-visible){filter:brightness(1.46);background-color:#175083e0;color:#efffff}
+@media(max-width:900px){.glass-call{display:grid}}
+.volt-mark{width:77%;height:77%;filter:drop-shadow(0 0 5px #58d9ff66)}
+#open-volt .volt-mark{margin-top:-5%}
+.ai-badge{position:absolute;right:-2px;bottom:-2px;background:#91f4ff;color:#021a36;border-radius:7px;border:1.5px solid #0a2c53;font:800 11px/16px Manrope,Arial,sans-serif;letter-spacing:.03em;min-width:22px;text-align:center;box-shadow:0 0 7px #1a9ded7d}
+#volt-welcome{position:absolute;bottom:0;right:calc(100% + 10px);width:max-content;max-width:calc(100vw - var(--orb) - var(--orb-edge) - 24px);display:flex;align-items:center;min-height:47px;background:linear-gradient(110deg,#0c2241f7,#061325f7);
+ border:1px solid #366a94;color:#eefbff;border-radius:16px 16px 4px 16px;box-shadow:0 8px 34px #0008;backdrop-filter:blur(12px)}
+.welcome-text{font-size:.92rem;font-weight:700;text-align:left;line-height:1.36;padding:11px 6px 11px 15px}
+#dismiss-volt{min-height:42px;width:38px;flex:none;display:grid;place-items:center;color:#c3e5ff}
+#dismiss-volt:hover{color:#fff}
+#volt-panel{padding:0;margin:auto 20px 20px auto;width:min(408px,96vw);max-width:none;
+ border:1px solid #396993;border-radius:23px;background:linear-gradient(145deg,#0b203bf7,#041024fa 65%);backdrop-filter:blur(23px);
+ color:#f0faff;box-shadow:inset 0 1px 0 #e0fdff1c,0 17px 60px #000a,0 0 30px #006ae31f;max-height:calc(100dvh - 40px);overflow:auto}
+#volt-panel[open]{display:flex;flex-direction:column}
+#volt-panel::backdrop{background:#01091960;backdrop-filter:none}
+.volt-head,.volt-id,.volt-actions,#ask-volt{display:flex;align-items:center;gap:10px}
+.volt-head{justify-content:space-between;padding:15px 18px;background:radial-gradient(ellipse at top left,#1668be60,transparent 75%);border-bottom:1px solid #284868}
+.volt-id .volt-mark{width:37px;height:37px;color:#81ecff}
+#volt-title{font-size:clamp(1rem,4.4vw,1.3rem);letter-spacing:-.025em}
+.volt-id span{font-size:.81rem;color:#aed3fa}
+#close-volt{background:#0c1f35;min-height:41px;min-width:41px}
+.conversation{overflow-y:auto;padding:18px;min-height:110px;max-height:min(46dvh,400px);overscroll-behavior:contain}
+.conversation:focus-visible{outline-offset:-3px}
+.conversation [role=log]{display:grid;justify-items:start;gap:12px}
+.reply,.question{max-width:96%;font-size:.945rem;line-height:1.55;padding:12px 14px;border-radius:15px;white-space:pre-line;overflow-wrap:anywhere}
+.reply{background:#102946;color:#e9f5ff;border:1px solid #294e73;border-bottom-left-radius:4px}
+.question{background:#104895;color:white;border-bottom-right-radius:4px;justify-self:end}
+.reply a{color:#84edff;display:block;margin-top:8px;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.prompts{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
+.prompts button,.volt-actions a{display:flex;align-items:center;justify-content:center;line-height:1.3;font-size:.86rem;font-weight:700;border-radius:12px}
+.prompts button{min-height:40px;color:#b2e3ff;border:1px solid #37668d;background:#0c2039;padding:8px 13px}
+.prompts button:hover{background:#173b60;color:white}
+.volt-actions{border-top:1px solid #203959;padding:14px 16px 0;gap:8px}
+.volt-actions a{min-height:44px;flex:1 1 auto;background:#84efff;color:#03152a;padding:8px 4px;text-align:center}
+.volt-actions .volt-tel{gap:5px;border:1px solid #317b82;background:#0d343c;color:#87ffe2}
+.volt-tel .ico{width:17px}
+#ask-volt{padding:12px 16px 0;gap:8px}
+#ask-volt input{height:47px;padding-inline:12px}
+#ask-volt button{background:#1760ca;color:white;display:grid;place-items:center;border-radius:12px;width:46px;height:46px;flex:none}
+#volt-panel small{font-size:.765rem;text-align:center;padding:10px 12px 14px}
+@media(min-width:761px){
+ .legal{padding-right:96px}
+}
+@media(max-width:760px){
+ #volt-welcome{border-radius:13px 13px 4px 13px;min-height:46px}
+ .welcome-text{font-size:.82rem;padding:4px 0 4px 10px;line-height:1.26}
+ #dismiss-volt{width:40px;min-height:44px}
+ #volt-panel{width:min(100% - 16px,430px);max-height:calc(97dvh - env(safe-area-inset-bottom));border-radius:19px;margin:auto auto max(7px,env(safe-area-inset-bottom))}
+ .conversation{max-height:min(47dvh,410px);padding:14px}
+ .volt-actions,#ask-volt{padding-inline:12px}
+ .volt-actions a{font-size:.82rem}
+ .prompts button{font-size:.84rem;padding-inline:9px}
+}
+@media(max-width:360px){
+ .welcome-text{font-size:.765rem;padding-left:7px}
+ .volt-tel .ico{display:none}
+}
+@media(max-height:530px){
+ .volt-head{padding:6px 12px}
+ #volt-panel{max-height:98dvh;margin-bottom:1dvh}
+ #volt-panel small{padding:4px;font-size:.725rem}
+ #ask-volt,.volt-actions{padding-top:5px}
+ .conversation{min-height:80px;max-height:calc(98dvh - 190px)}
+}
