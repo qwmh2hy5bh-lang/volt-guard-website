@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 68" role="img" aria-label="VoltGuard Electrical">
+<defs>
+ <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3"/></filter>
+ <linearGradient id="lit" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".43" stop-color="#eafaff"/><stop offset="1" stop-color="#afe1ff"/></linearGradient>
+ <radialGradient id="cloud"><stop stop-color="#104eff" stop-opacity=".7"/><stop offset="1" stop-color="#1135ab" stop-opacity="0"/></radialGradient>
+ <path id="z" d="M49 4 14 37h15L15 64l35-34H35Z"/>
+</defs>
+<circle cx="32" cy="34" r="33" fill="url(#cloud)"/>
+<g fill="none" stroke="#428cff" stroke-width=".6"><circle cx="32" cy="34" r="22" opacity=".55"/><circle cx="32" cy="34" r="25" stroke-dasharray="23 6 3 2 1 2" opacity=".7"/><circle cx="32" cy="34" r="29" stroke-dasharray=".6 2" opacity=".65"/></g>
+<g stroke-linejoin="round"><use href="#z" stroke="#006aff" stroke-width="7" filter="url(#glow)"/><use href="#z" fill="#081754" stroke="#198aff" stroke-width="3.5"/><use href="#z" fill="none" stroke="#67dfff" stroke-width="2.1"/><use href="#z" fill="none" stroke="#fff" stroke-width=".95"/></g>
+<g transform="translate(68 21) scale(.94 1)" fill="none" stroke="url(#lit)" stroke-linejoin="round" stroke-width="4.6">
+<path d="M1 0 10 25H12L21 0 M30 8h6q4 0 4 4v9q0 4-4 4h-6q-4 0-4-4v-9q0-4 4-4ZM58 2v19q0 4 4 4h5M53 8h14M91 2H78q-6 0-6 6v11q0 6 6 6h13V14h-9M99 6v15q0 4 4 4h5q5 0 5-5M113 6v21.9M121 8h10q4 0 4 4v15.3M135 15h-10q-5 0-5 5t5 5h10M143 27.3V12q0-4 4-4h6M172 -2.3v27.3h-9q-5 0-5-5v-7q0-5 5-5h9
+ M206 2h-17v23h17M189 13h15M235 25h-10q-5 0-5-5v-7q0-5 5-5h5q5 0 5 5v3h-15 M255 8h-8q-5 0-5 5v7q0 5 5 5h8M263 2v19q0 4 4 4h5M258 8h14M278 27.3V12q0-4 4-4h6M294 6v21.3M294 -2.3v5M315 8h-8q-5 0-5 5v7q0 5 5 5h8M321 8h10q4 0 4 4v15.3M335 15h-10q-5 0-5 5t5 5h10" transform="scale(.92 1)"/>
+<g fill="url(#lit)" stroke="none" transform="scale(.92 1)">
+<rect x="45.6" y="-2.3" width="4.8" height="29.6"/>
+<rect x="210.6" y="-2.3" width="4.8" height="29.6"/>
+<rect x="340.6" y="-2.3" width="4.8" height="29.6"/>
+</g></g></svg>
